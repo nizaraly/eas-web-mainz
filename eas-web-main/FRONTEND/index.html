@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurnScreen | Skrining Luka Bakar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="page-transition"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Burn<span>Screen</span></a>
+            <div class="nav-menu">
+                <a href="index.html" class="active">Skrining</a>
+                <a href="edukasi.html">Edukasi</a>
+                <a href="about.html" class="btn-about">Tentang Kami</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu Mobile -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">Burn<span>Screen</span></span>
+            <button class="close-sidebar" id="closeSidebar" aria-label="Tutup Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="sidebar-menu">
+            <a href="index.html" class="active">Skrining</a>
+            <a href="edukasi.html">Edukasi</a>
+            <a href="about.html" class="btn-about">Tentang Kami</a>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Cek Luka Bakar Anda Sekarang!</h1>
+            <p>Unggah foto untuk mengidentifikasi tingkat keparahan luka bakar.</p>
+        </header>
+        <div class="card">
+            <div class="upload-section" id="dropZone">
+                <i class="fa-solid fa-cloud-arrow-up icon-upload"></i>
+                <p class="drop-text">Seret &amp; lepas foto di sini</p>
+                <p class="drop-sub">atau pilih metode di bawah</p>
+                <div class="upload-options">
+                    <label for="imageInput" class="upload-btn">
+                        <i class="fa-solid fa-folder-open"></i> Pilih dari Folder
+                    </label>
+                    <button id="openCameraBtn" class="upload-btn btn-camera" type="button">
+                        <i class="fa-solid fa-camera"></i> Buka Kamera
+                    </button>
+                </div>
+
+                <!-- Input galeri / folder -->
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                <!-- Input kamera langsung (capture=environment = kamera belakang di HP) -->
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+
+            </div>
+
+            <div id="previewArea" class="hidden">
+
+                <img id="imgPreview" src="" alt="Preview">
+
+                <div class="question-box" style="margin-top: 1.5rem; margin-bottom: 1.5rem; text-align: left;">
+                    <label style="font-weight: 600; display: block; margin-bottom: 0.5rem; color: #333;">
+                        <i class="fa-solid fa-child"></i> Di bagian tubuh mana luka bakar berada?
+                    </label>
+                    <select id="bodyPartInput" class="question-select" style="margin-bottom: 1.5rem;">
+                        <option value="tangan">Tangan</option>
+
+                        <option value="kaki">Kaki</option>
+                    </select>
+
+                    <label style="font-weight: 600; display: block; margin-bottom: 0.5rem; color: #333;">
+                        <i class="fa-solid fa-user-clock"></i> Berapa usia pasien?
+                    </label>
+                    <select id="ageInput" class="question-select">
+                        <option value="dewasa">Dewasa (Usia ≥ 15 tahun)</option>
+                        <option value="anak">Anak-anak (Usia ≤ 14 tahun)</option>
+                    </select>
+                </div>
+                <button id="analyzeBtn" class="btn-primary">Mulai Analisis Sekarang</button>
+
+            </div>
+
+            <div id="loader" class="loader hidden">
+                <div class="spinner-wrapper">
+                    <div class="spinner-outer"></div>
+                    <div class="spinner-inner"></div>
+                    <i class="fa-solid fa-fire spinner-icon"></i>
+                </div>
+                <p class="loader-text">Menganalisis gambar<span class="loader-dots"></span></p>
+                <p class="loader-sub">Model AI sedang memproses foto Anda</p>
+            </div>
+
+            <div id="resultBox" class="result-card hidden">
+                <div class="badge" id="gradeBadge">Grade -</div>
+                <div class="advice-box">
+                    <strong>Rekomendasi Penanganan:</strong>
+                    <p id="resAdvice"></p>
+                </div>
+                <button onclick="location.reload()" class="btn-outline">Coba Foto Lain</button>
+            </div>
+        </div>
+        <p class="disclaimer">
+
+            Ini hanyalah skrining awal. Untuk diagnosis dan penanganan yang tepat, silakan konsultasikan ke tenaga medis
+
+            profesional.
+        </p>
+    </main>
+
+    <footer class="main-footer">
+
+        <p>Website ini dikembangkan untuk projek kolaborasi sistem informasi kesehatan dalam menangani kasus luka bakar
+
+            secara dini.</p>
+
+    </footer>
+
+    <!-- Modal Buka Kamera (Desktop & Mobile) -->
+    <div id="cameraModal" class="camera-modal">
+        <div class="camera-modal-content">
+            <span class="close-camera-btn" id="closeCameraBtn">&times;</span>
+            <h3 style="margin-top: 0; margin-bottom: 0.5rem; color: var(--secondary); font-size: 1.2rem;">Ambil Foto Luka Bakar</h3>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0 0 1rem 0; text-align: center;">Posisikan luka bakar Anda di tengah area bingkai panduan</p>
+            <div class="camera-stream-wrapper">
+                <video id="webcamVideo" autoplay playsinline muted></video>
+                <canvas id="webcamCanvas" style="display: none;"></canvas>
+                <div class="camera-overlay-frame">
+                    <div class="frame-corner top-left"></div>
+                    <div class="frame-corner top-right"></div>
+                    <div class="frame-corner bottom-left"></div>
+                    <div class="frame-corner bottom-right"></div>
+                </div>
+            </div>
+            <div class="camera-controls">
+                <button id="switchCameraBtn" class="camera-ctrl-btn btn-secondary-camera" type="button" title="Ganti Kamera">
+                    <i class="fa-solid fa-camera-rotate"></i>
+                </button>
+                <button id="capturePhotoBtn" class="camera-ctrl-btn btn-capture-camera" type="button" title="Ambil Foto">
+                    <i class="fa-solid fa-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <script src="script.js"></script>
+
+    <script src="transition.js"></script>
+
+</body>
+
+</html>
